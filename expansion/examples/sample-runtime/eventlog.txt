@@ -1,0 +1,4 @@
+2026-12-14 09:59:58 INFO TcSysSrv System started
+2026-12-14 10:00:01 ERROR TcIo EL2008 in PREOP, expected OP
+2026-12-14 10:00:02 ERROR TcIo EL2008 in PREOP, expected OP
+2026-12-14 10:00:04 WARN TcPlc PlcTask cycle time exceeded

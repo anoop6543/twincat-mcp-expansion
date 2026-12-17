@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcSmProject>
+  <Project>
+    <Io>
+      <Device Name="EtherCAT" Type="EtherCAT">
+        <Box Name="EK1100" Type="EK1100">
+          <Box Name="EL1008" Type="EL1008">
+            <Link Var="GVL_IO.bStart" Channel="1" />
+            <Link Var="GVL_IO.bEStopOk" Channel="2" />
+            <Link Var="GVL_IO.bGateClosed" Channel="3" />
+          </Box>
+          <Box Name="EL2008" Type="EL2008" Disabled="true">
+            <Link Var="GVL_IO.bStart" Channel="1" />
+          </Box>
+        </Box>
+      </Device>
+    </Io>
+    <Motion>
+      <Nc>
+        <Axis Name="Axis_Conveyor" Id="1" Type="NC" Encoder="EL5101" Drive="AX5103" />
+        <Axis Name="Axis_Lift" Id="2" Type="NC" Encoder="EL5101" Drive="AX5103" />
+      </Nc>
+    </Motion>
+    <Licenses>
+      <License Id="TF5000" Name="TwinCAT 3 NC PTP" />
+      <License Id="TE2000" Name="TwinCAT 3 HMI Engineering" />
+    </Licenses>
+  </Project>
+</TcSmProject>

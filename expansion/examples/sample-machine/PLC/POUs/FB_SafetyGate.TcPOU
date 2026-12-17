@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1"><POU Name="FB_SafetyGate" Id="{33333333-3333-3333-3333-333333333333}">
+<Declaration><![CDATA[FUNCTION_BLOCK FB_SafetyGate
+VAR_INPUT
+    bEStopOk : BOOL;
+    bGateClosed : BOOL;
+END_VAR
+VAR_OUTPUT
+    bOk : BOOL;
+END_VAR]]></Declaration>
+<Implementation><ST><![CDATA[bOk := bEStopOk AND bGateClosed;]]></ST></Implementation>
+</POU></TcPlcObject>

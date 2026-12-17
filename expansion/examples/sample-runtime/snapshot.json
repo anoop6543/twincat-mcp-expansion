@@ -1,0 +1,22 @@
+{
+  "target": "bench-01",
+  "tasks": [
+    {"name": "PlcTask", "cycle_ms": 10, "samples_ms": [9.8, 10.1, 10.0, 12.4, 10.2, 9.9, 15.0, 10.1], "overruns": 2},
+    {"name": "MotionTask", "cycle_ms": 2, "samples_ms": [2.0, 2.1, 1.9, 2.0], "overruns": 0}
+  ],
+  "slaves": [
+    {"name": "EK1100", "state": "OP", "crc_errors": 0, "lost_frames": 0},
+    {"name": "EL1008", "state": "OP", "crc_errors": 3, "lost_frames": 1},
+    {"name": "EL2008", "state": "PREOP", "crc_errors": 0, "lost_frames": 0}
+  ],
+  "axes": [
+    {"name": "Axis_Conveyor", "homed": true, "following_error_mm": 0.12, "drive_error": null, "state": "standstill"},
+    {"name": "Axis_Lift", "homed": false, "following_error_mm": 2.4, "drive_error": "0xF302", "state": "error"}
+  ],
+  "alarms": [
+    {"ts": "2026-12-14T10:00:05", "severity": "warning", "source": "FB_Conveyor", "message": "Sensor flicker"},
+    {"ts": "2026-12-14T10:00:01", "severity": "error", "source": "FB_SafetyGate", "message": "Gate opened"},
+    {"ts": "2026-12-14T10:00:03", "severity": "error", "source": "MAIN", "message": "Machine stopped"},
+    {"ts": "2026-12-14T10:00:09", "severity": "info", "source": "MAIN", "message": "Operator acknowledged"}
+  ]
+}

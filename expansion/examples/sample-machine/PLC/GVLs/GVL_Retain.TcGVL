@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1"><GVL Name="GVL_Retain" Id="{66666666-6666-6666-6666-666666666666}">
+<Declaration><![CDATA[VAR_GLOBAL PERSISTENT
+    nCycleCount : UDINT;
+END_VAR]]></Declaration>
+</GVL></TcPlcObject>

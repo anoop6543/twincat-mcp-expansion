@@ -1,0 +1,37 @@
+{
+  "operation": "diagnostics.first_out",
+  "first_out": {
+    "ts": "2026-12-14T10:00:01",
+    "severity": "error",
+    "source": "FB_SafetyGate",
+    "message": "Gate opened"
+  },
+  "cascade": [
+    {
+      "ts": "2026-12-14T10:00:01",
+      "severity": "error",
+      "source": "FB_SafetyGate",
+      "message": "Gate opened"
+    },
+    {
+      "ts": "2026-12-14T10:00:03",
+      "severity": "error",
+      "source": "MAIN",
+      "message": "Machine stopped"
+    },
+    {
+      "ts": "2026-12-14T10:00:05",
+      "severity": "warning",
+      "source": "FB_Conveyor",
+      "message": "Sensor flicker"
+    },
+    {
+      "ts": "2026-12-14T10:00:09",
+      "severity": "info",
+      "source": "MAIN",
+      "message": "Operator acknowledged"
+    }
+  ],
+  "error_count": 2,
+  "note": "First-out is the earliest error; later errors are usually cascade. Verify against safety logic before acting."
+}

@@ -1,0 +1,5 @@
+{"results": [
+  {"var": "GVL_IO.bStart", "observed": true, "expected": true},
+  {"var": "GVL_IO.bEStopOk", "observed": false, "expected": true},
+  {"var": "GVL_IO.bGateClosed", "observed": true, "expected": true}
+]}

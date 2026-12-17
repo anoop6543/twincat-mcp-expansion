@@ -1,0 +1,41 @@
+{
+  "operation": "commissioning.io_checkout",
+  "steps": [
+    {
+      "var": "GVL_IO.bStart",
+      "channel": "1",
+      "action": "Actuate field device for GVL_IO.bStart, verify PLC value toggles",
+      "expected": "value matches field state, no flicker for 5 s",
+      "evidence": "initials + timestamp, photo optional"
+    },
+    {
+      "var": "GVL_IO.bEStopOk",
+      "channel": "2",
+      "action": "Actuate field device for GVL_IO.bEStopOk, verify PLC value toggles",
+      "expected": "value matches field state, no flicker for 5 s",
+      "evidence": "initials + timestamp, photo optional"
+    },
+    {
+      "var": "GVL_IO.bGateClosed",
+      "channel": "3",
+      "action": "Actuate field device for GVL_IO.bGateClosed, verify PLC value toggles",
+      "expected": "value matches field state, no flicker for 5 s",
+      "evidence": "initials + timestamp, photo optional"
+    },
+    {
+      "var": "GVL_IO.bStart",
+      "channel": "1",
+      "action": "Actuate field device for GVL_IO.bStart, verify PLC value toggles",
+      "expected": "value matches field state, no flicker for 5 s",
+      "evidence": "initials + timestamp, photo optional"
+    },
+    {
+      "var": "GVL_IO.bSensorOk",
+      "channel": null,
+      "action": "WARNING: GVL_IO.bSensorOk is not linked in system configuration",
+      "expected": "link it or remove it before checkout",
+      "evidence": "engineer decision recorded"
+    }
+  ],
+  "markdown": "# I/O checkout plan\n\n1. [ ] Actuate field device for GVL_IO.bStart, verify PLC value toggles (expected: value matches field state, no flicker for 5 s; evidence: initials + timestamp, photo optional)\n2. [ ] Actuate field device for GVL_IO.bEStopOk, verify PLC value toggles (expected: value matches field state, no flicker for 5 s; evidence: initials + timestamp, photo optional)\n3. [ ] Actuate field device for GVL_IO.bGateClosed, verify PLC value toggles (expected: value matches field state, no flicker for 5 s; evidence: initials + timestamp, photo optional)\n4. [ ] Actuate field device for GVL_IO.bStart, verify PLC value toggles (expected: value matches field state, no flicker for 5 s; evidence: initials + timestamp, photo optional)\n5. [ ] WARNING: GVL_IO.bSensorOk is not linked in system configuration (expected: link it or remove it before checkout; evidence: engineer decision recorded)\n\n## Sign-off\n\nEngineer: __________  Date: __________\nWitness: __________  Punch list attached: [ ]"
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1"><GVL Name="GVL_IO" Id="{55555555-5555-5555-5555-555555555555}">
+<Declaration><![CDATA[VAR_GLOBAL
+    bStart AT %I* : BOOL;
+    bEStopOk AT %I* : BOOL;
+    bGateClosed AT %I* : BOOL;
+    bSensorOk AT %I* : BOOL;
+END_VAR]]></Declaration>
+</GVL></TcPlcObject>

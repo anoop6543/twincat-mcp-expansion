@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1"><POU Name="MAIN" Id="{11111111-1111-1111-1111-111111111111}">
+<Declaration><![CDATA[PROGRAM MAIN
+VAR
+    fbConveyor : FB_Conveyor;
+    fbSafety : FB_SafetyGate;
+    stCfg : ST_MotorConfig;
+END_VAR]]></Declaration>
+<Implementation><ST><![CDATA[fbSafety(bEStopOk := GVL_IO.bEStopOk, bGateClosed := GVL_IO.bGateClosed);
+fbConveyor(bStart := GVL_IO.bStart AND fbSafety.bOk, stCfg := stCfg);
+GVL_Retain.nCycleCount := GVL_Retain.nCycleCount + 1;]]></ST></Implementation>
+</POU></TcPlcObject>

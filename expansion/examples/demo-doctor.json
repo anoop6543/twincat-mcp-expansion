@@ -1,0 +1,32 @@
+{
+  "operation": "system.doctor",
+  "ok": true,
+  "checks": [
+    {
+      "name": "project_exists",
+      "ok": true
+    },
+    {
+      "name": "objects_found",
+      "ok": true,
+      "detail": "8 objects"
+    },
+    {
+      "name": "tsproj_found",
+      "ok": true
+    },
+    {
+      "name": "main_program",
+      "ok": true
+    },
+    {
+      "name": "read_only",
+      "ok": true,
+      "detail": "Phase 1 operations never write"
+    },
+    {
+      "name": "no_xxe_markers",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1"><POU Name="FB_Conveyor" Id="{22222222-2222-2222-2222-222222222222}">
+<Declaration><![CDATA[FUNCTION_BLOCK FB_Conveyor
+VAR_INPUT
+    bStart : BOOL;
+    stCfg : ST_MotorConfig;
+END_VAR
+VAR_OUTPUT
+    bRunning : BOOL;
+END_VAR
+VAR
+    bJam : BOOL;
+END_VAR]]></Declaration>
+<Implementation><ST><![CDATA[// conveyor logic
+bRunning := bStart AND NOT bJam AND GVL_IO.bSensorOk;]]></ST></Implementation>
+</POU></TcPlcObject>

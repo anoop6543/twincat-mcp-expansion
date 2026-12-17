@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1"><Task Name="PlcTask" Id="{77777777-7777-7777-7777-777777777777}">
+<CycleTime>10000</CycleTime><Priority>20</Priority>
+<PouCall><Name>MAIN</Name></PouCall>
+</Task></TcPlcObject>

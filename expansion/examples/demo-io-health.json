@@ -1,0 +1,18 @@
+{
+  "operation": "io.health",
+  "findings": [
+    {
+      "severity": "warning",
+      "message": "Unlinked I/O variable: GVL_IO.bSensorOk"
+    },
+    {
+      "severity": "warning",
+      "message": "Duplicate I/O link for GVL_IO.bStart (2 links)"
+    },
+    {
+      "severity": "info",
+      "message": "Disabled I/O box: EL2008"
+    }
+  ],
+  "healthy": false
+}
