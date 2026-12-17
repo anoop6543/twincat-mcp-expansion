@@ -1,0 +1,43 @@
+---
+description: TwinCAT MCP expansion guardrails — safety tiers, read-only first, test-first
+alwaysApply: true
+---
+
+# TwinCAT MCP Expansion Rules
+
+Read `docs/cursor-handoff.md` before changing anything. Then follow these rules.
+
+## Safety tiers
+
+- Green: local edits, local builds/tests, local development.
+- Yellow: human review for merges, shared-library/workflow changes,
+  test-expectation changes.
+- Red/human-only: downloading to a real controller, safety/interlock/E-stop
+  changes, non-local deployments, production data/config/credentials.
+  Never do red actions autonomously; prepare and ask.
+
+## Hard rules
+
+- Read-only first: new operations default to read-only, no grant. Writes need
+  the grant machinery in `expansion/security.py` plus an explicit human decision.
+- Every expansion operation goes through the security gate (allowlist, path
+  confinement, bounded output, secret redaction). Do not inherit trust from
+  upstream code.
+- No employer code or IP in this repo, example projects, issues, or PRs.
+  Personal/synthetic projects only, sanitized before committing.
+- No secrets in git or chat. Env vars / secure entry only. Commit with a
+  GitHub noreply email.
+- Never expose ADS (48898), Secure ADS (8016), or RDP to the public internet.
+- Clean-room competitor features: ideas yes, copied code no. Honor licenses;
+  upstream is MIT, keep attribution.
+
+## Workflow
+
+- Test-first: failing test, watch it fail, minimum implementation, refactor.
+  Run `python -m unittest discover -s tests` in `expansion/` (47 tests) and
+  show fresh output before claiming done.
+- Simulator results prove the pipeline, never the runtime. Label them so.
+- Small commits, one concern each. Update `docs/` in the same commit as
+  behavior changes.
+- Real-project evidence beats synthetic-sample assumptions; every mismatch
+  becomes a regression test.
