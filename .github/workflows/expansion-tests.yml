@@ -1,0 +1,19 @@
+name: expansion-tests
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # Viswa's Phase 1+2 expansion lives on phase1-readonly-intelligence;
+      # main carries the README. CI checks out that branch and runs its tests.
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-readonly-intelligence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run expansion test suite
+        run: python -m unittest discover -s expansion/tests -v
