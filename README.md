@@ -1,5 +1,7 @@
 # Viswa's TwinCAT MCP expansion
 
+[![expansion-tests](https://github.com/anoop6543/twincat-mcp-expansion/actions/workflows/expansion-tests.yml/badge.svg)](https://github.com/anoop6543/twincat-mcp-expansion/actions/workflows/expansion-tests.yml)
+
 This fork builds on [eponce00/twincat-mcp](https://github.com/eponce00/twincat-mcp)
 (MIT, by Ernesto Ponce — upstream README below). My expansion work lives on the
 [`phase1-readonly-intelligence`](../../tree/phase1-readonly-intelligence) branch
