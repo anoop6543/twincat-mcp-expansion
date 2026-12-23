@@ -1,3 +1,34 @@
+# Viswa's TwinCAT MCP expansion
+
+This fork builds on [eponce00/twincat-mcp](https://github.com/eponce00/twincat-mcp)
+(MIT, by Ernesto Ponce — upstream README below). My expansion work lives on the
+[`phase1-readonly-intelligence`](../../tree/phase1-readonly-intelligence) branch
+under `expansion/`, with a docs handoff in `docs/`.
+
+**What the expansion adds (Phase 1 + 2, read-only by design):**
+
+- **Change-impact analysis** (`analysis.impact`): parses .TcPOU/.TcDUT/.TcGVL/
+  .TcTTO/.tsproj XML offline, builds the object reference graph, classifies
+  change risk green/yellow/red (safety, struct layout, retain and I/O changes
+  are red: download, human-only), and recommends tests and a rollback path.
+- **Project intelligence:** offline project index, symbol lookup, lint,
+  EtherCAT I/O topology and health, NC motion axes, license inventory, local
+  docs search, and a system doctor check.
+- **Diagnostics over exported runtime data:** first-out alarm analysis, task
+  health, live I/O and axis health, Scope trace analysis, log triage, cycle
+  comparison, and commissioning I/O checkout plans.
+- **Its own security layer:** path confinement, XXE-safe XML parsing, secret
+  redaction, scoped grants, hash-chained audit log, rate limits and input
+  validation, with attack tests. No write operations anywhere in the expansion.
+
+**Honest status:** prototype. Pure Python stdlib, tested against a synthetic
+sample machine and an ADS simulator (47 tests across phases), not yet trialled
+on a real machine project, and contains no employer code. Live ADS collection
+is a later integration phase and must feed the analyzers through the security
+gate.
+
+---
+
 <p align="center">
   <img src="img/banner.png" alt="TwinCAT MCP Server" width="800"/>
 </p>
